@@ -15,8 +15,8 @@ BEGIN_PROLOG
 # Track quality module
 TrkQual : {
   module_type : TrackQuality
-  onnxFilename : "ArtAnalysis/TrkDiag/data/TrkQual_ANN1_v2.0.onnx"
-  xgbFilename : "ArtAnalysis/TrkDiag/data/TrkQual_BDT1_v2.0.ubj"
+  onnxFilename : "ArtAnalysis/TrkDiag/data/TrkQual_ANN1_v4.0.onnx"
+  xgbFilename : "ArtAnalysis/TrkDiag/data/TrkQual_BDT1_v4.0.ubj"
   debugLevel : 0
 
 }
@@ -259,7 +259,7 @@ De : { input : "MergeKKDe"
   options : { fillMC : true  fillHits : false genealogyDepth : -1 matchDepth : -1 }
   mvaTags          : [ "TrkQualDe:ANN", "TrkPID:KKDe", "TrkOnlyPID:KKDe" ] # MergeKKDe keeps the KKDe order
   mvaBranches      : [ "qual",          "pid",         "pid_trk"         ]
-  mvaModelVersions : [ "ANN1_v2.0",     "TrackPID_v1", "TrkOnlyPID_v0"   ]
+  mvaModelVersions : [ "ANN1_v4.0",     "TrackPID_v1", "TrkOnlyPID_v0"   ]
   trkDtDtTag : "TrkDtDt:KKDe"
 }
 Ue : { input : "MergeKKUe"
@@ -312,7 +312,7 @@ All : { input : "MergeKKAll"
   # pid uses the tracker and calorimeter, pid_trk only the tracker
   mvaTags          : [ "TrkQualAll:ANN", "TrkQualAll:BDT", "TrkPID:MergeKKAll", "TrkOnlyPID:MergeKKAll" ]
   mvaBranches      : [ "qual",           "qual_bdt",       "pid",               "pid_trk"               ]
-  mvaModelVersions : [ "ANN1_v2.0",      "BDT1_v2.0",      "TrackPID_v1",       "TrkOnlyPID_v0"         ]
+  mvaModelVersions : [ "ANN1_v4.0",      "BDT1_v4.0",      "TrackPID_v1",       "TrkOnlyPID_v0"         ]
   trkDtDtTag : "TrkDtDt:MergeKKAll"
 }
 DeCalib : { input : "MergeKKDeCalib"
@@ -584,7 +584,7 @@ ENDeCalib.trk.fits : [
     options : { fillMC : true  fillHits : true genealogyDepth : -1 matchDepth : -1 }
     mvaTags          : [ "TrkQualDe:ANN", "TrkPIDDeCalib:MergeKKDeCalib" ]
     mvaBranches      : [ "qual",          "pid"                          ]
-    mvaModelVersions : [ "ANN1_v2.0",     "TrackPID_v1"                  ]
+    mvaModelVersions : [ "ANN1_v4.0",     "TrackPID_v1"                  ]
     trkDtDtTag : "TrkDtDt:MergeKKDeCalib"
   }
 ]
