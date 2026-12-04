@@ -53,7 +53,7 @@ physics.analyzers : {
           trkDtDtTag : "TrkDtDte:SelectReflecte"
           mvaTags          : [ "TrkQuale:ANN", "TrkPIDe:SelectReflecte" ]
           mvaBranches      : [ "qual",         "pid" ]
-          mvaModelVersions : [ "ANN1_v2.0",    "TrackPID_v1" ]
+          mvaModelVersions : [ @local::TrkQualModelVersion,    "TrackPID_v1" ]
         }
       ]
     }
