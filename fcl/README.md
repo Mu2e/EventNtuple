@@ -22,7 +22,7 @@ and input tag, and `checkEventNtuple` prints this metadata.
 ```
 mvaTags          : [ "TrkQualAll:ANN",    "TrkQualCandidate:ANN", "TrkPID:MergeKKAll" ]
 mvaBranches      : [ "qual",              "qual_candidate",       "pid" ]
-mvaModelVersions : [ "TrkQual_ANN1_v2.0", "TrkQual_ANN1_v3_rc1",  "TrackPID_v1" ]
+mvaModelVersions : [ "TrkQual_ANN1_v4.0", "TrkQual_ANN1_v3_rc1",  "TrackPID_v1" ]
 ```
 
 With `branchname : "trk"` this writes `trkqual`, `trkqual_candidate` and `trkpid`.

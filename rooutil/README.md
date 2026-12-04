@@ -198,7 +198,7 @@ RooUtil can bind either output by name with `MakeTrackUserBranch<mu2e::MVAResult
 Analysis code can stop on unexpected provenance with:
 
 ```
-util.RequireTrkQualVersion("trkqual", "ANN1_v2.0");
+util.RequireTrkQualVersion("trkqual", "ANN1_v4.0");
 ```
 
 ### Branches not contained within a class

@@ -44,7 +44,7 @@ physics.analyzers.EventNtuple.trk.fillTrkDtDt: false
 # No TrkPID (it needs TrkDtDt): store only the TrkQual result
 physics.analyzers.EventNtuple.trk.fits[0].mvaTags : [ "TrkQualDe:ANN" ]
 physics.analyzers.EventNtuple.trk.fits[0].mvaBranches : [ "qual" ]
-physics.analyzers.EventNtuple.trk.fits[0].mvaModelVersions : [ "ANN1_v2.0" ]
+physics.analyzers.EventNtuple.trk.fits[0].mvaModelVersions : [ @local::TrkQualModelVersion ]
 
 physics.producers.TrkQualDe.KalSeedPtrCollection : "MergeKKDeCalib"
 # Override provenance of some objects since this job doesn't run CompressRecoMCs
