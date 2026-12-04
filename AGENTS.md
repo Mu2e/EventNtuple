@@ -89,7 +89,7 @@ DeM : {
   }
   mvaTags          : [ "TrkQualDeM:ANN", "TrkPID:KKDeM" ] # MVAResultCollections (module:instance), one result per track
   mvaBranches      : [ "qual",           "pid"          ] # output branches <branch>qual, <branch>pid
-  mvaModelVersions : [ "ANN1_v4",        "TrackPID_v1"  ] # optional, recorded in trkqual_metadata
+  mvaModelVersions : [ "ANN1_v4.0",        "TrackPID_v1"  ] # optional, recorded in trkqual_metadata
 }
 ```
 

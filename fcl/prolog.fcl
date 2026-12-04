@@ -588,7 +588,7 @@ ENDeCalib.trk.fits : [
     options : { fillMC : true  fillHits : true genealogyDepth : -1 matchDepth : -1 }
     mvaTags          : [ "TrkQualDe:ANN", "TrkPIDDeCalib:MergeKKDeCalib" ]
     mvaBranches      : [ "qual",          "pid"                          ]
-    mvaModelVersions : [ "ANN1_v4.0",     "TrackPID_v1"                  ]
+    mvaModelVersions : [ @local::TrkQualModelVersion,     "TrackPID_v1"                  ]
     trkDtDtTag : "TrkDtDt:MergeKKDeCalib"
   }
 ]
