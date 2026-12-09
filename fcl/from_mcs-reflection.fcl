@@ -82,7 +82,7 @@ physics.analyzers.ENe.trk.fits : [
   { @table::ENBranch
     mvaTags : [ "TrkQualReflecte:ANN" ]
     mvaBranches : [ "qual" ]
-    mvaModelVersions : [ "TrkQual_ANN1_v2" ]
+    mvaModelVersions : [ @local::TrkQualModelVersion ]
     input: "Reflecte"
   }
 ]
@@ -90,7 +90,7 @@ physics.analyzers.ENmu.trk.fits : [
   { @table::ENBranch
     mvaTags : [ "TrkQualReflectmu:ANN" ]
     mvaBranches : [ "qual" ]
-    mvaModelVersions : [ "TrkQual_ANN1_v2" ]
+    mvaModelVersions : [ @local::TrkQualModelVersion ]
     input: "Reflectmu"
   }
 ]

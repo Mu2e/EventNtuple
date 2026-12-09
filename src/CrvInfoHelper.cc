@@ -75,9 +75,11 @@ namespace mu2e
       //fill the Reco collection
       recoInfo.emplace_back(
           cluster.GetCrvSectorType(),
+          cluster.GetStartTime(), cluster.GetEndTime(),
           cluster.HitPosAndTimeCalculated(),
           tdet->toDetector(cluster.GetAvgHitPos()),
-          cluster.GetStartTime(), cluster.GetEndTime(), cluster.GetAvgHitTime(),
+          cluster.GetAvgHitTime(),
+          cluster.GetStartTimeAdjusted(), cluster.GetEndTimeAdjusted(),
           cluster.GetPEs(),
           PEsPerLayer_, // PEsPerLayer array is not a member of the mu2e::CrvCoincidenceCluster class
           sidePEsPerLayer_, // ""

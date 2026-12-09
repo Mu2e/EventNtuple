@@ -17,7 +17,7 @@ physics.EventNtuplePath : [ @sequence::EventNtuple.PathOnline, TrkQualAllV10, Tr
 # Add explicitly named results and record their model versions in the output.
 physics.analyzers.EventNtuple.trk.fits[0].mvaTags          : [ "TrkQualAllV10:ANN", "TrkQualAllV11:ANN", "TrkQualAllV2:ANN", "TrkPID:MergeKKAll", "TrkOnlyPID:MergeKKAll" ]
 physics.analyzers.EventNtuple.trk.fits[0].mvaBranches      : [ "qual_v1_0",         "qual_v1_1",         "qual_v2_0",        "pid",               "pid_trk" ]
-physics.analyzers.EventNtuple.trk.fits[0].mvaModelVersions : [ "TrkQual_ANN1_v1.0", "TrkQual_ANN1_v1.1", "TrkQual_ANN1_v2",  "TrackPID_v1",       "TrkOnlyPID_v0" ]
+physics.analyzers.EventNtuple.trk.fits[0].mvaModelVersions : [ "TrkQual_ANN1_v1.0", "TrkQual_ANN1_v1.1", "TrkQual_ANN1_v2",  "TrackPID_v1",       "TrkOnlyPID_v1" ]
 
 # Remove hits
 physics.analyzers.EventNtuple.trk.fillHits : false
