@@ -85,6 +85,10 @@ namespace mu2e {
     trkinfo.nseg = kseed.nTrajSegments();
     trkinfo.maxgap = kseed._maxgap;
     trkinfo.avggap = kseed._avggap;
+    auto const& smscale = kseed.strawMaterialScale();
+    trkinfo.strawionscale = smscale.ionization_eloss_;
+    trkinfo.strawionvarscale = smscale.ionization_elossvar_;
+    trkinfo.strawscatvarscale = smscale.scatvar_;
 
     trkinfo.firsthit = kseed.hits().back()._ptoca;
     trkinfo.lasthit = kseed.hits().front()._ptoca;
