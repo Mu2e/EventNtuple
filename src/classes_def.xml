@@ -91,7 +91,7 @@
   <class name="std::vector<mu2e::MSDHitInfo>" />
   <class name="mu2e::CaloDigiInfo" />
   <class name="std::vector<mu2e::CaloDigiInfo>" />
-    <class name="mu2e::CaloDigiMCInfo" />
+  <class name="mu2e::CaloDigiMCInfo" />
   <class name="std::vector<mu2e::CaloDigiMCInfo>" />
   <class name="mu2e::CrvHitInfoReco" />
   <class name="std::vector<mu2e::CrvHitInfoReco>" />
