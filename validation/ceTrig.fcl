@@ -15,6 +15,9 @@
 BEGIN_PROLOG
 # override the trigger digitization sequence (must be before trigSequences)
 TrigRecoSequences.artFragmentsGen : []
+# The input has no CFO data: don't decode it, so the trigger reads the simulated EWMProducer
+# (a decoder with no CFO data writes a default off-spill event header)
+TrigRecoSequences.cfoDataGen : []
 END_PROLOG
 
 #include "mu2e-trig-config/core/trigSequences.fcl"
@@ -47,12 +50,16 @@ physics: {
 
 // Sim digi art input (ceSimRecoVal), not DTC fragments; after physics block so it overrides CaloHitMakerFast
 #include "mu2e-trig-config/core/trigDigiInputsEpilog.fcl"
+#include "mu2e-trig-config/core/trigOnDigisEpilog.fcl"
 
 // Input products from ceSimRecoVal art (process ceSimReco; digis from SelectReco)
 physics.producers.CaloHitMakerFast.caloDigiCollection: "SelectReco::ceSimReco"
 physics.producers.CaloHitMakerFast.ProtonBunchTimeTag: "EWMProducer::ceSimReco"
 physics.producers.TrigMakeSH.StrawDigiCollectionTag: "SelectReco::ceSimReco"
 physics.producers.TrigOffSpMakeSH.StrawDigiCollectionTag: "SelectReco::ceSimReco"
+physics.filters.MinBiasSDCountFilter.strawDigiCollection: "SelectReco::ceSimReco"
+physics.filters.CstTimeClusterSDCountFilter.strawDigiCollection: "SelectReco::ceSimReco"
+physics.filters.CstCosmicTrackSeedSDCountFilter.strawDigiCollection: "SelectReco::ceSimReco"
 
 outputs : {
   Output : { module_type : RootOutput
