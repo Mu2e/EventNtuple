@@ -14,7 +14,7 @@ cet_make_library(
       InfoMCStructHelper.cc
     LIBRARIES PUBLIC
       KinKal_Trajectory
-      
+
       Offline::CaloCluster
       Offline::CRVReco
       Offline::CRVResponse
@@ -31,7 +31,7 @@ cet_make_library(
     LIBRARY_NAME eventntuple
 )
 
-art_dictionary( NO_CHECK_CLASS_VERSION # For some reason this segfaults
+art_dictionary( USE_PROJECT_NAME NO_CHECK_CLASS_VERSION
     CLASSES_DEF_XML ${CMAKE_CURRENT_SOURCE_DIR}/classes_def.xml
     CLASSES_H ${CMAKE_CURRENT_SOURCE_DIR}/classes.h
      DICTIONARY_LIBRARIES
