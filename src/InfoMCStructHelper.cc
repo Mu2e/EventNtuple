@@ -128,27 +128,29 @@ namespace mu2e {
 
   void InfoMCStructHelper::fillTrkInfoMCDigis(const KalSeed& kseed, const KalSeedMC& kseedmc, TrkInfoMC& trkinfomc) {
     trkinfomc.ndigi = 0; trkinfomc.ndigigood = 0, trkinfomc.nambig = 0;
-    // find the first segment momentum as reference
-    double simmom = 1.0;
-    if(kseedmc.simParticles().size()>0)
-      simmom = kseedmc.simParticles().front()._mom.R();
+    // remember the fit z momentum
+    double t0;
+    double fitmomz = kseed.t0Segment(t0)->momentum3().Z();
+    double simmom = -1.0;
     for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
       const auto& tshmc = kseedmc._tshmcs.at(i_digi);
       // count digis from the track's main particle, which is SimPartStub 0. The stub's _rel is
       // its relationship to the event primary, not to the track, so it is not used here.
       if (tshmc.containsSimulation() && tshmc._spindex == 0) {
         ++trkinfomc.ndigi;
-        if(tshmc.particleMomentum().R()/simmom > _mingood) {
-          ++trkinfomc.ndigigood;
-        }
-        // easiest way to get MC ambiguity is through info object
-        TrkStrawHitInfoMC tshinfomc;
-        fillHitInfoMC(kseedmc,tshinfomc,tshmc);
-        // the MCDigi list can be longer than the # of TrkStrawHits in the seed:
-        if(i_digi < kseed.hits().size()){
-          const auto& ihit = kseed.hits().at(i_digi);
-          if(ihit.flag().hasAllProperties(StrawHitFlag::active) && ihit.ambig()*tshinfomc.ambig > 0) {
-            ++trkinfomc.nambig;
+        if(tshmc.particleMomentum().Z()*fitmomz > 0.0){ // filter out albedo and reflection branches
+          if(simmom < 0.0)simmom = tshmc.particleMomentum().R(); // record true momentum at the 1st digi in this direciton
+          if(tshmc.particleMomentum().R()/simmom > _mingood)  //filter digis after catastrophic brehms
+            ++trkinfomc.ndigigood;
+          // easiest way to get MC ambiguity is through info object
+          TrkStrawHitInfoMC tshinfomc;
+          fillHitInfoMC(kseedmc,tshinfomc,tshmc);
+          // the MCDigi list can be longer than the # of TrkStrawHits in the seed:
+          if(i_digi < kseed.hits().size()){
+            const auto& ihit = kseed.hits().at(i_digi);
+            if(ihit.flag().hasAllProperties(StrawHitFlag::active) && ihit.ambig()*tshinfomc.ambig > 0) {
+              ++trkinfomc.nambig;
+            }
           }
         }
       }
@@ -210,8 +212,8 @@ namespace mu2e {
         for(unsigned int ipart = 0; ipart < allParts.size() ; ipart++){
           MCRelationship checkrel(current_sim_particle_ptr,allParts.at(ipart));
           if(checkrel==MCRelationship::same) {
-              isSame = true;
-            }
+            isSame = true;
+          }
         }
         if(!isSame) { allParts.push_back(current_sim_particle_ptr); }
 
@@ -462,7 +464,7 @@ namespace mu2e {
     calodigimc.eprimary = 0.0;
     calodigimc.tprimary = 0.0;
     calodigimc.crystalID_ = shower.crystalID();
-    
+
     // Get crystal position from geometry
 
     mu2e::Calorimeter const &cal = *(mu2e::GeomHandle<mu2e::Calorimeter>());
@@ -473,11 +475,11 @@ namespace mu2e {
     calodigimc.posX_ = pos_detector.x();
     calodigimc.posY_ = pos_detector.y();
     calodigimc.diskID_ = crystal.diskID();
-    
+
     if (calodigimc.nsim > 0 && steps.front()){
       calodigimc.eprimary = steps.front()->energyDepG4();
       calodigimc.tprimary = steps.front()->time();
-      
+
       for (auto const& step : steps){
         if (step && step->simParticle()){
           auto simid = step->simParticle()->id().asInt();
