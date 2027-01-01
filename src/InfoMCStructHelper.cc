@@ -133,8 +133,6 @@ namespace mu2e {
     auto fdir = kseed.t0Segment(t0)->linearize(kseed.status()).direction();
     // find the maximum momentum (should be the earliest)
     double maxmom = -1.0;
-    float mintime = std::numeric_limits<float>::max();
-    float maxmomtime = mintime;
     size_t i_digi_mom, i_digi_time;
     for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
       const auto& tshmc = kseedmc._tshmcs.at(i_digi);
@@ -142,25 +140,7 @@ namespace mu2e {
         double tshmcmom = static_cast<double>(tshmc.particleMomentum().R());
         if(tshmcmom > maxmom){
           maxmom = tshmcmom;
-          maxmomtime = tshmc.stepTime();
-          i_digi_mom = i_digi;
         }
-        if(tshmc.stepTime() < mintime){
-          mintime = tshmc.stepTime();
-          i_digi_time = i_digi;
-        }
-      }
-    }
-    // temporary test
-    if(fabs(maxmomtime-mintime)>1e-15){
-      std::cout << "Time and momentum ordering don't agree! Delta time = " << mintime - maxmomtime
-      << " direction " << fdir << " idigi mom " << i_digi_mom << " idigi time " << i_digi_time << std::endl;
-
-      for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
-        const auto& tshmc = kseedmc._tshmcs.at(i_digi);
-        if(fabs(tshmc.particleMomentum().Dot(fdir)) < 1)
-          std::cout << "digi " << i_digi << " time " << tshmc.stepTime() << " mom " << tshmc.particleMomentum().R() << " posz "
-            << tshmc.clusterPosition().Z() << " posrho " << tshmc.clusterPosition().Rho() << " dirdot " << tshmc.particleMomentum().Dot(fdir) << std::endl;
       }
     }
     // now filter and count
