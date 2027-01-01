@@ -128,20 +128,50 @@ namespace mu2e {
 
   void InfoMCStructHelper::fillTrkInfoMCDigis(const KalSeed& kseed, const KalSeedMC& kseedmc, TrkInfoMC& trkinfomc) {
     trkinfomc.ndigi = 0; trkinfomc.ndigigood = 0, trkinfomc.nambig = 0;
-    // remember the fit z momentum
+    // record the overall direction of the fit, to test for reflection
     double t0;
-    double fitmomz = kseed.t0Segment(t0)->momentum3().Z();
-    double simmom = -1.0;
+    auto fdir = kseed.t0Segment(t0)->linearize(kseed.status()).direction();
+    // find the maximum momentum (should be the earliest)
+    double maxmom = -1.0;
+    float mintime = std::numeric_limits<float>::max();
+    float maxmomtime = mintime;
+    size_t i_digi_mom, i_digi_time;
+    for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
+      const auto& tshmc = kseedmc._tshmcs.at(i_digi);
+      if (tshmc.containsSimulation() && tshmc._spindex == 0 && tshmc.particleMomentum().Dot(fdir) > 0.0){
+        double tshmcmom = static_cast<double>(tshmc.particleMomentum().R());
+        if(tshmcmom > maxmom){
+          maxmom = tshmcmom;
+          maxmomtime = tshmc.stepTime();
+          i_digi_mom = i_digi;
+        }
+        if(tshmc.stepTime() < mintime){
+          mintime = tshmc.stepTime();
+          i_digi_time = i_digi;
+        }
+      }
+    }
+    // temporary test
+    if(fabs(maxmomtime-mintime)>1e-15){
+      std::cout << "Time and momentum ordering don't agree! Delta time = " << mintime - maxmomtime
+      << " direction " << fdir << " idigi mom " << i_digi_mom << " idigi time " << i_digi_time << std::endl;
+
+      for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
+        const auto& tshmc = kseedmc._tshmcs.at(i_digi);
+        if(fabs(tshmc.particleMomentum().Dot(fdir)) < 1)
+          std::cout << "digi " << i_digi << " time " << tshmc.stepTime() << " mom " << tshmc.particleMomentum().R() << " posz "
+            << tshmc.clusterPosition().Z() << " posrho " << tshmc.clusterPosition().Rho() << " dirdot " << tshmc.particleMomentum().Dot(fdir) << std::endl;
+      }
+    }
+    // now filter and count
     for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
       const auto& tshmc = kseedmc._tshmcs.at(i_digi);
       // count digis from the track's main particle, which is SimPartStub 0. The stub's _rel is
       // its relationship to the event primary, not to the track, so it is not used here.
       if (tshmc.containsSimulation() && tshmc._spindex == 0) {
         ++trkinfomc.ndigi;
-        if(tshmc.particleMomentum().Z()*fitmomz > 0.0){ // filter out albedo and reflection branches
-          if(simmom < 0.0)simmom = tshmc.particleMomentum().R(); // record true momentum at the 1st digi in this direciton
-          if(tshmc.particleMomentum().R()/simmom > _mingood)  //filter digis after catastrophic brehms
-            ++trkinfomc.ndigigood;
+        if(tshmc.particleMomentum().Dot(fdir) > 0.0 && tshmc.particleMomentum().R()/maxmom > _mingood){ // filter out albedo and reflection branches and catastrophic brehms
+          ++trkinfomc.ndigigood;
           // easiest way to get MC ambiguity is through info object
           TrkStrawHitInfoMC tshinfomc;
           fillHitInfoMC(kseedmc,tshinfomc,tshmc);
