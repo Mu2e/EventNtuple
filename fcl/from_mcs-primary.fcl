@@ -1,3 +1,4 @@
 #include "EventNtuple/fcl/from_mcs-mockdata.fcl"
 
 physics.analyzers.EventNtuple.subruns.genEventCount.include : true
+physics.analyzers.EventNtuple.lineseeds : @local::PreTrackLineSeeds

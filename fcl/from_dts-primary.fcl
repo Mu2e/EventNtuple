@@ -72,6 +72,7 @@ physics.analyzers.EventNtuple.trk.fits : [ @local::All, @local::TrigApr, @local:
 physics.analyzers.EventNtuple.helices.fill : true
 physics.analyzers.EventNtuple.helices.tags : @local::HelixTags
 physics.analyzers.EventNtuple.helices.names : @local::HelixNames
+physics.analyzers.EventNtuple.lineseeds : @local::PreTrackLineSeeds
 
 #include "Production/JobConfig/digitize/epilog.fcl"
 #include "mu2e-trig-config/core/trigDigiInputsEpilog.fcl"
