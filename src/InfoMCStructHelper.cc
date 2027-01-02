@@ -133,7 +133,6 @@ namespace mu2e {
     auto fdir = kseed.t0Segment(t0)->linearize(kseed.status()).direction();
     // find the maximum momentum (should be the earliest)
     double maxmom = -1.0;
-    size_t i_digi_mom, i_digi_time;
     for(size_t i_digi = 0; i_digi < kseedmc._tshmcs.size(); ++i_digi) {
       const auto& tshmc = kseedmc._tshmcs.at(i_digi);
       if (tshmc.containsSimulation() && tshmc._spindex == 0 && tshmc.particleMomentum().Dot(fdir) > 0.0){
