@@ -366,6 +366,15 @@ HelixNames : [
   "trigaprhelices", "trigcalhelicesde"
 ]
 
+# Straight lines found in the unused hits shortly before a downstream electron (the cosmic muon that made it), with
+# their hits. An mcs file made without PreTrackLineFinder gives empty branches, as events with no line do
+PreTrackLineSeeds : {
+  fill : true
+  tags : [ "PreTrackLineFinder" ]
+  names : [ "pretracklines" ]
+  fillHitsFor : [ "pretracklines" ]
+}
+
 EventNtupleMaker : {
   module_type : EventNtupleMaker
 
